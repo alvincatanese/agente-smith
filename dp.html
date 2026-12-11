@@ -32,6 +32,10 @@
   var f = document.createElement('iframe');
   f.title = 'Dashboard';
   f.allow = 'clipboard-write';
+  // Senza gli account Google del browser: con piu' account collegati (o uno aziendale con restrizioni) Google
+  // rispondeva "Impossibile aprire il file in questo momento" anche se la dashboard e' pubblica. Chrome/Android
+  // lo rispettano; Safari ignora l'attributo ma blocca gia' da se' i cookie di terze parti.
+  f.setAttribute('credentialless', '');
   f.src = DEPLOY + '?k=' + k + (p.get('apri') === 'report' ? '&apri=report' : '') + (p.get('tema') ? '&tema=' + encodeURIComponent(p.get('tema')) : '') + '&via=nuovo' + (p.get('da') === 'pano' ? '&da=pano' : '');
   document.body.appendChild(f);
   window.addEventListener('message', function (e) {
